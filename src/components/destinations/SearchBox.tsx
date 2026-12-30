@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-
-const DELAY_MS = 300;
+import { useDebouncedInput } from "./useDebouncedInput";
 
 type Props = {
   value: string;
@@ -8,28 +6,7 @@ type Props = {
 };
 
 export function SearchBox({ value, onSearch }: Props) {
-  const [text, setText] = useState(value);
-  const sent = useRef(value);
-
-  // Follow outside changes to the URL, such as the Back button.
-  useEffect(() => {
-    if (value !== sent.current) {
-      sent.current = value;
-      setText(value);
-    }
-  }, [value]);
-
-  // Wait for a pause in typing before searching.
-  useEffect(() => {
-    if (text === sent.current) return;
-
-    const timer = setTimeout(() => {
-      sent.current = text;
-      onSearch(text);
-    }, DELAY_MS);
-
-    return () => clearTimeout(timer);
-  }, [text, onSearch]);
+  const [text, setText] = useDebouncedInput(value, onSearch);
 
   return (
     <label className="block max-w-md">

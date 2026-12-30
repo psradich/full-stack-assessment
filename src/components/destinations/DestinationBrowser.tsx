@@ -4,17 +4,18 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 import { updateParams } from "../../lib/urlParams";
 import { DestinationCard } from "./DestinationCard";
+import { Filters } from "./Filters";
 import { Pagination } from "./Pagination";
 import { SearchBox } from "./SearchBox";
 import { useDestinations } from "./useDestinations";
 
-// The URL holds the search and page, so refresh, Back and shared links work.
+// The URL holds the search, filters and page, so refresh, Back and shared links work.
 export function DestinationBrowser() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const query = searchParams.toString();
-  const { destinations, pagination, loading, failed } = useDestinations(query);
+  const { destinations, pagination, loading, error } = useDestinations(query);
 
   const hrefFor = useCallback(
     (changes: Record<string, string>) => {
@@ -24,11 +25,18 @@ export function DestinationBrowser() {
     [pathname, query],
   );
 
-  // Replace while typing so Back does not step through every partial search.
-  const onSearch = useCallback(
-    (search: string) => router.replace(hrefFor({ search }), { scroll: false }),
+  // Replace while typing so Back does not step through every partial value.
+  const onType = useCallback(
+    (changes: Record<string, string>) =>
+      router.replace(hrefFor(changes), { scroll: false }),
     [router, hrefFor],
   );
+  const onSearch = useCallback(
+    (search: string) => onType({ search }),
+    [onType],
+  );
+  const onSelect = (changes: Record<string, string>) =>
+    router.push(hrefFor(changes), { scroll: false });
 
   const onPageChange = (page: number) =>
     router.push(hrefFor({ page: page > 1 ? String(page) : "" }));
@@ -36,15 +44,23 @@ export function DestinationBrowser() {
   return (
     <>
       <SearchBox value={searchParams.get("search") ?? ""} onSearch={onSearch} />
+      <Filters
+        params={new URLSearchParams(query)}
+        onSelect={onSelect}
+        onType={onType}
+        onClear={() => router.push(pathname, { scroll: false })}
+      />
 
       <p role="status" className="my-4 text-sm text-gray-600">
         {loading
           ? "Loading destinations…"
-          : failed
-            ? "Could not load destinations."
-            : pagination?.total === 0
-              ? "No destinations match your search."
-              : `${pagination?.total} destinations`}
+          : error === "invalid"
+            ? "Adjust your filters to see results."
+            : error === "failed"
+              ? "Could not load destinations."
+              : pagination?.total === 0
+                ? "No destinations match your filters."
+                : `${pagination?.total} ${pagination?.total === 1 ? "destination" : "destinations"}`}
       </p>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -82,3 +82,9 @@ The page temporarily requests 50 results because it still searches in the browse
 I split the single page into small components and a data hook. Search and page number live in the URL, so refresh, Back and shared links work. Typing is delayed by 300 ms and replaces the history entry, while page changes add one. The hook cancels the previous request so an old response cannot overwrite a newer one. I used cards because a seven-column table was hard to read on a phone.
 
 **Key files:** `src/components/destinations/`, `src/lib/urlParams.ts`
+
+## Section 3: Filters and sorting
+
+I added filters for region, cost level, activity and budget, plus sorting. Region and activity options come from a small endpoint, so the page has no hand-copied lists. Choosing from a dropdown adds a history entry, while typing replaces it. The budget fields accept whole numbers only, and an impossible range shows a message.
+
+**Key files:** `src/components/destinations/Filters.tsx`, `src/components/destinations/useDebouncedInput.ts`, `src/app/api/destinations/filters/route.ts`

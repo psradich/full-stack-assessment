@@ -16,3 +16,10 @@ export type Pagination = {
   total: number;
   totalPages: number;
 };
+
+// Shape returned by GET /api/destinations/filters.
+export type FilterOptions = {
+  regions: string[];
+  activities: string[];
+  costLevels: string[];
+};
