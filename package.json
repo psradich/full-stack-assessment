@@ -10,6 +10,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
     "generate": "drizzle-kit generate",
     "migrate:up": "node ./src/db/migrate.js"
   },
@@ -27,7 +30,9 @@
     "drizzle-kit": "^0.23.0",
     "eslint": "^8.57.0",
     "eslint-config-next": "^14.2.35",
+    "eslint-config-prettier": "^9.1.2",
     "postcss": "^8.4.40",
+    "prettier": "^3.10.3",
     "tailwindcss": "^3.4.7",
     "typescript": "^5.5.4"
   }
