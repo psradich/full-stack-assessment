@@ -1,0 +1,9 @@
+# Assignment text and hand-written notes
+README.md
+DISCUSSION.md
+
+# Generated
+.next
+drizzle
+package-lock.json
+next-env.d.ts

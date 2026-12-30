@@ -1,2 +1,56 @@
 
-Setup: Initialized the git repo. Noticed .env was not ignored by .gitignore. Entry added. If this had been left as is, production keys could have been leaked into the git repo.
+## Setup GIT repo:
+ Initialized the git repo. Noticed .env was not ignored by .gitignore. Entry added. If this had been left as is, production keys could have been leaked into the git repo. `.env.example` was added
+
+## Section 1: Baseline
+
+Before changing anything I ran lint and the type check.
+
+- Lint failed with two missing `key` props in `page.tsx`, and warned that TypeScript 5.9.3 is newer than the lint tooling supports.
+- The type check found 18 errors with three causes: untyped state (`useState([])`), a fake database object returned when `DATABASE_URL` is missing, and missing types and null checks.
+- `npm install` reported 21 vulnerabilities (2 critical). I did not run `npm audit fix --force`, because it can upgrade major versions and break the app.
+
+In Section 1 I will fix only what is needed to get a passing baseline. The search and UI bugs belong in Section 3.
+
+## Section 1: Page type and lint fixes
+
+I fixed what was needed to get `page.tsx` passing lint and the type check.
+
+- Added a `Destination` type matching the API response. I wrote it by hand because the seed data has no `id`, so the database row type does not fit yet. I will revisit this when the API reads from the database.
+- Replaced `innerHTML` with React state. The type error was only about `null`, but writing user input as HTML was also an XSS risk.
+- Converted the budget to a string before searching it, because numbers have no `includes` method.
+- Used the destination name as the row key. It is unique in the current data, but a database ID would be better.
+
+Lint passes. Two type errors remain in the seed route, caused by the database fallback object. The other search and UI bugs are left for Section 3.
+
+## Section 1: Database setup fails fast
+
+`src/db/index.ts` returned a fake database object when `DATABASE_URL` was missing. It hid a configuration mistake and caused type errors in the seed route. I replaced it with an error that names the missing variable.
+
+The tradeoff is that the app and build now need `DATABASE_URL` to be set, including in CI.
+
+After this and the page fixes, the type check, lint and build all pass.
+
+## Section 1: Pin Node version
+
+I added `.nvmrc` and an `engines` field so local machines and CI use the same Node version. I chose 24, the version I developed and tested on. It is stricter than Next.js requires.
+
+## Section 1: Lint tooling upgrade
+
+Lint warned that TypeScript 5.9 was newer than its tooling supported. I upgraded `eslint-config-next` to match the installed `next` version instead of pinning an older TypeScript. This removed the warning and fixed the version mismatch. Lint, type check and build pass.
+
+## Section 1: Formatting
+
+I added Prettier with its default settings, so there is nothing to debate about style, and `eslint-config-prettier` so lint and formatting don't conflict. The reformat is in its own commit so it doesn't hide real changes. `.gitattributes` keeps line endings as LF, so the format check behaves the same on Windows and in CI.
+
+## Section 1: Local database
+
+I added Docker Compose for Postgres so every developer gets the same database with one command. It uses host port 5440 to avoid clashing with a locally installed Postgres. The credentials are for local development only.
+
+## Section 1: Tests
+
+I added Vitest and one test for the database configuration check, since that is the behavior I changed. It needs no running database, so it is fast and works in CI. API and UI tests will come with those sections.
+
+## Section 1: CI
+
+I added a GitHub Actions workflow that runs on every push and pull request: format check, lint, tests, build and type check. The build needs `DATABASE_URL`, so CI sets a placeholder; nothing connects to a database. Type checking runs after the build because the build generates types the check includes.
