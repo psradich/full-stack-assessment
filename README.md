@@ -66,3 +66,33 @@ Please send your submission to:
 - steve@projectexpedition.com
 - eunice@projectexpedition.com
 
+
+---
+
+## Development setup
+
+You need Node 24 (see `.nvmrc`) and Docker.
+
+```bash
+npm ci
+cp .env.example .env   # skip if you already have a .env
+docker compose up -d   # Postgres on localhost:5440
+npm run dev            # http://localhost:3000
+```
+
+The database starts empty. Until migrations are added, the destinations API serves the seed data directly and `/api/seed` will not work.
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format the code with Prettier |
+| `npm run format:check` | Check formatting without changing files |
+| `npm run typecheck` | Check TypeScript types |
+| `npm test` | Run the tests |
+
+CI runs the format check, lint, tests, build and type check on every push and pull request.
