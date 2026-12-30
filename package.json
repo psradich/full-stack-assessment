@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "generate": "drizzle-kit generate",
     "migrate:up": "node --env-file-if-exists=.env ./src/db/migrate.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:seed": "tsx --env-file=.env src/db/seed/run.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.32.1",
@@ -35,6 +36,7 @@
     "postcss": "^8.4.40",
     "prettier": "^3.10.3",
     "tailwindcss": "^3.4.7",
+    "tsx": "^4.23.18",
     "typescript": "^5.5.4",
     "vitest": "^3.2.7"
   }

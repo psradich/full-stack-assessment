@@ -80,7 +80,12 @@ docker compose up -d   # Postgres on localhost:5440
 npm run dev            # http://localhost:3000
 ```
 
-The database starts empty. Until migrations are added, the destinations API serves the seed data directly and `/api/seed` will not work.
+The database starts empty. Create the table and load the sample data with:
+
+```bash
+npm run migrate:up
+npm run db:seed
+```
 
 ### Scripts
 
@@ -94,5 +99,8 @@ The database starts empty. Until migrations are added, the destinations API serv
 | `npm run format:check` | Check formatting without changing files |
 | `npm run typecheck` | Check TypeScript types |
 | `npm test` | Run the tests |
+| `npm run generate` | Create a migration from schema changes |
+| `npm run migrate:up` | Apply migrations |
+| `npm run db:seed` | Load or refresh the sample destinations |
 
 CI runs the format check, lint, tests, build and type check on every push and pull request.

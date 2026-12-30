@@ -59,3 +59,9 @@ I added a GitHub Actions workflow that runs on every push and pull request: form
 ## Section 2: Schema and migrations
 
 I made cost level a Postgres enum and added a unique constraint on name and country, so the database rejects bad or duplicate rows. I kept activities as `jsonb` typed as a list of strings. A separate table would be cleaner for filtering and reporting, but is more than this data needs. The migration is committed so everyone builds the same table.
+
+## Section 2: Seeding
+
+I replaced `POST /api/seed` with `npm run db:seed`. The endpoint had no authentication and deleted every row, so anyone who could reach the app could wipe the data. The script updates rows matched on name and country, so it is safe to run again. I also replaced the random activities with fixed ones, so filter results are repeatable.
+
+**Key files:** `src/db/seed/run.ts`, `src/db/seed/destinations.ts`
