@@ -4,6 +4,7 @@ import { ChangeEvent, useEffect, useState } from "react";
 
 // Shape returned by GET /api/destinations.
 type Destination = {
+  id: number;
   name: string;
   country: string;
   region: string;
@@ -22,7 +23,11 @@ export default function Home() {
 
   useEffect(() => {
     console.log("fetching destinations...");
-    fetch("/api/destinations").then((response) => {
+    // Temporary: search still runs in the browser, so load everything at once.
+    // Section 3 moves search and paging to the API.
+    fetch("/api/destinations?pageSize=50").then((response) => {
+      if (!response.ok) return;
+
       response.json().then((jsonResponse) => {
         setDestinations(jsonResponse.data);
         setFilteredDestinations(jsonResponse.data);
@@ -83,7 +88,7 @@ export default function Home() {
         <tbody>
           {filteredDestinations.map((destination) => {
             return (
-              <tr key={destination.name}>
+              <tr key={destination.id}>
                 <td>{destination.name}</td>
                 <td>{destination.country}</td>
                 <td>{destination.region}</td>

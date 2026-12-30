@@ -54,3 +54,24 @@ I added Vitest and one test for the database configuration check, since that is 
 ## Section 1: CI
 
 I added a GitHub Actions workflow that runs on every push and pull request: format check, lint, tests, build and type check. The build needs `DATABASE_URL`, so CI sets a placeholder; nothing connects to a database. Type checking runs after the build because the build generates types the check includes.
+
+
+## Section 2: Schema and migrations
+
+I made cost level a Postgres enum and added a unique constraint on name and country, so the database rejects bad or duplicate rows. I kept activities as `jsonb` typed as a list of strings. A separate table would be cleaner for filtering and reporting, but is more than this data needs. The migration is committed so everyone builds the same table.
+
+## Section 2: Seeding
+
+I replaced `POST /api/seed` with `npm run db:seed`. The endpoint had no authentication and deleted every row, so anyone who could reach the app could wipe the data. The script updates rows matched on name and country, so it is safe to run again. I also replaced the random activities with fixed ones, so filter results are repeatable.
+
+**Key files:** `src/db/seed/run.ts`, `src/db/seed/destinations.ts`
+
+## Section 2: API
+
+`GET /api/destinations` now reads from the database. Filtering, sorting and pagination happen in SQL, and Zod validates the input. I used page numbers because they are simple and enough for this data size; cursors would suit a large or fast-changing table.
+
+While building the activity filter I found that `jsonb` values were being stored as strings, because Drizzle and postgres.js both converted them to JSON. Reading them back hid the problem. I fixed it in one shared client and added a database test.
+
+The page temporarily requests 50 results because it still searches in the browser.
+
+**Key files:** `src/app/api/destinations/route.ts`, `src/db/destinations.ts`, `src/lib/destinationQuery.ts`, `src/db/client.ts`

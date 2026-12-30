@@ -1,3 +1,5 @@
+import type { destinations } from "../schema";
+
 const activities = [
   "Hiking & Trekking",
   "Scuba Diving & Snorkeling",
@@ -24,22 +26,21 @@ const activities = [
   "Cave Exploration",
   "Paragliding",
   "Nightlife & Entertainment",
-];
+] as const;
 
-const randomActivity = () => {
-  const random1 = Math.floor(Math.random() * 24);
-  const random2 = Math.floor(Math.random() * (24 - random1)) + random1 + 1;
+type Activity = (typeof activities)[number];
 
-  return [random1, random2] as const;
-};
-
-const destinationData = [
+const destinationData: (typeof destinations.$inferInsert)[] = [
   {
     name: "Machu Picchu",
     country: "Peru",
     region: "South America",
     costLevel: "Moderate",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Hiking & Trekking",
+      "Historical Sightseeing",
+      "Photography",
+    ] satisfies Activity[],
     averageDailyBudget: 150,
     annualVisitors: 1500000,
   },
@@ -48,7 +49,11 @@ const destinationData = [
     country: "Greece",
     region: "Europe",
     costLevel: "Premium",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Beach & Relaxation",
+      "Food & Wine Tasting",
+      "Sailing & Boating",
+    ] satisfies Activity[],
     averageDailyBudget: 250,
     annualVisitors: 2000000,
   },
@@ -57,7 +62,11 @@ const destinationData = [
     country: "Japan",
     region: "Asia",
     costLevel: "Moderate",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Cultural Tours",
+      "Historical Sightseeing",
+      "Food & Wine Tasting",
+    ] satisfies Activity[],
     averageDailyBudget: 180,
     annualVisitors: 5300000,
   },
@@ -66,7 +75,11 @@ const destinationData = [
     country: "Tanzania",
     region: "Africa",
     costLevel: "Premium",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Wildlife Safari",
+      "Hot Air Ballooning",
+      "Photography",
+    ] satisfies Activity[],
     averageDailyBudget: 300,
     annualVisitors: 350000,
   },
@@ -75,7 +88,11 @@ const destinationData = [
     country: "New Zealand",
     region: "Oceania",
     costLevel: "Premium",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Adventure Sports",
+      "Skiing & Snowboarding",
+      "Paragliding",
+    ] satisfies Activity[],
     averageDailyBudget: 200,
     annualVisitors: 3000000,
   },
@@ -84,7 +101,11 @@ const destinationData = [
     country: "Iceland",
     region: "Europe",
     costLevel: "Premium",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Volcano Tours",
+      "Cave Exploration",
+      "Nightlife & Entertainment",
+    ] satisfies Activity[],
     averageDailyBudget: 280,
     annualVisitors: 2300000,
   },
@@ -93,7 +114,11 @@ const destinationData = [
     country: "Peru",
     region: "South America",
     costLevel: "Budget",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Cultural Tours",
+      "Historical Sightseeing",
+      "Hiking & Trekking",
+    ] satisfies Activity[],
     averageDailyBudget: 60,
     annualVisitors: 2700000,
   },
@@ -102,7 +127,11 @@ const destinationData = [
     country: "Indonesia",
     region: "Asia",
     costLevel: "Budget",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Surfing",
+      "Yoga & Wellness Retreats",
+      "Scuba Diving & Snorkeling",
+    ] satisfies Activity[],
     averageDailyBudget: 70,
     annualVisitors: 6200000,
   },
@@ -111,7 +140,11 @@ const destinationData = [
     country: "Canada",
     region: "North America",
     costLevel: "Moderate",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Hiking & Trekking",
+      "Camping",
+      "Kayaking & Canoeing",
+    ] satisfies Activity[],
     averageDailyBudget: 180,
     annualVisitors: 4000000,
   },
@@ -120,7 +153,11 @@ const destinationData = [
     country: "Argentina",
     region: "South America",
     costLevel: "Premium",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Hiking & Trekking",
+      "Rock Climbing",
+      "Birdwatching",
+    ] satisfies Activity[],
     averageDailyBudget: 220,
     annualVisitors: 400000,
   },
@@ -129,7 +166,11 @@ const destinationData = [
     country: "Morocco",
     region: "Africa",
     costLevel: "Budget",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Cultural Tours",
+      "Food & Wine Tasting",
+      "Historical Sightseeing",
+    ] satisfies Activity[],
     averageDailyBudget: 55,
     annualVisitors: 3000000,
   },
@@ -138,7 +179,11 @@ const destinationData = [
     country: "Croatia",
     region: "Europe",
     costLevel: "Moderate",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Historical Sightseeing",
+      "Kayaking & Canoeing",
+      "Beach & Relaxation",
+    ] satisfies Activity[],
     averageDailyBudget: 160,
     annualVisitors: 1400000,
   },
@@ -147,7 +192,11 @@ const destinationData = [
     country: "Mexico",
     region: "North America",
     costLevel: "Moderate",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Beach & Relaxation",
+      "Scuba Diving & Snorkeling",
+      "Nightlife & Entertainment",
+    ] satisfies Activity[],
     averageDailyBudget: 140,
     annualVisitors: 8000000,
   },
@@ -156,7 +205,11 @@ const destinationData = [
     country: "Thailand",
     region: "Asia",
     costLevel: "Budget",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Beach & Relaxation",
+      "Scuba Diving & Snorkeling",
+      "Nightlife & Entertainment",
+    ] satisfies Activity[],
     averageDailyBudget: 80,
     annualVisitors: 9500000,
   },
@@ -165,10 +218,14 @@ const destinationData = [
     country: "Switzerland",
     region: "Europe",
     costLevel: "Luxury",
-    activities: activities.slice(...randomActivity()),
+    activities: [
+      "Skiing & Snowboarding",
+      "Hiking & Trekking",
+      "Paragliding",
+    ] satisfies Activity[],
     averageDailyBudget: 400,
     annualVisitors: 1200000,
   },
 ];
 
-export { destinationData };
+export { activities, destinationData };
