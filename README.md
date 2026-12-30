@@ -104,3 +104,22 @@ npm run db:seed
 | `npm run db:seed` | Load or refresh the sample destinations |
 
 CI runs the format check, lint, tests, build and type check on every push and pull request.
+
+`npm test` runs the tests that need no database. `npm run test:db` runs the API tests against a migrated and seeded database.
+
+### API
+
+`GET /api/destinations`
+
+| Parameter | Description |
+| --- | --- |
+| `search` | Part of a name or country, ignoring case |
+| `region` | Exact region name |
+| `costLevel` | `Budget`, `Moderate`, `Premium` or `Luxury` |
+| `activity` | Exact activity name |
+| `minBudget`, `maxBudget` | Average daily budget range |
+| `sort` | `name` (default), `averageDailyBudget` or `annualVisitors` |
+| `order` | `asc` (default) or `desc` |
+| `page`, `pageSize` | Defaults 1 and 12; `pageSize` is at most 50 |
+
+Returns `{ data, pagination: { page, pageSize, total, totalPages } }`. Invalid parameters return 400 with an `error.fields` list.

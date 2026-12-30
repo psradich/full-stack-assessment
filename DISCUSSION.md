@@ -65,3 +65,13 @@ I made cost level a Postgres enum and added a unique constraint on name and coun
 I replaced `POST /api/seed` with `npm run db:seed`. The endpoint had no authentication and deleted every row, so anyone who could reach the app could wipe the data. The script updates rows matched on name and country, so it is safe to run again. I also replaced the random activities with fixed ones, so filter results are repeatable.
 
 **Key files:** `src/db/seed/run.ts`, `src/db/seed/destinations.ts`
+
+## Section 2: API
+
+`GET /api/destinations` now reads from the database. Filtering, sorting and pagination happen in SQL, and Zod validates the input. I used page numbers because they are simple and enough for this data size; cursors would suit a large or fast-changing table.
+
+While building the activity filter I found that `jsonb` values were being stored as strings, because Drizzle and postgres.js both converted them to JSON. Reading them back hid the problem. I fixed it in one shared client and added a database test.
+
+The page temporarily requests 50 results because it still searches in the browser.
+
+**Key files:** `src/app/api/destinations/route.ts`, `src/db/destinations.ts`, `src/lib/destinationQuery.ts`, `src/db/client.ts`

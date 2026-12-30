@@ -1,6 +1,5 @@
 import { sql } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
+import { createDatabase } from "../client";
 import { destinations } from "../schema";
 import { destinationData } from "./destinations";
 
@@ -9,10 +8,10 @@ import { destinationData } from "./destinations";
 async function seed() {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
 
-  const client = postgres(process.env.DATABASE_URL, { max: 1 });
+  const { db, client } = createDatabase(process.env.DATABASE_URL, { max: 1 });
 
   try {
-    const rows = await drizzle(client)
+    const rows = await db
       .insert(destinations)
       .values(destinationData)
       .onConflictDoUpdate({
