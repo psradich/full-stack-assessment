@@ -1,2 +1,32 @@
 
-Setup: Initialized the git repo. Noticed .env was not ignored by .gitignore. Entry added. If this had been left as is, production keys could have been leaked into the git repo.
+## Setup GIT repo:
+ Initialized the git repo. Noticed .env was not ignored by .gitignore. Entry added. If this had been left as is, production keys could have been leaked into the git repo.
+
+## Section 1: Baseline
+
+Before changing anything I ran lint and the type check.
+
+- Lint failed with two missing `key` props in `page.tsx`, and warned that TypeScript 5.9.3 is newer than the lint tooling supports.
+- The type check found 18 errors with three causes: untyped state (`useState([])`), a fake database object returned when `DATABASE_URL` is missing, and missing types and null checks.
+- `npm install` reported 21 vulnerabilities (2 critical). I did not run `npm audit fix --force`, because it can upgrade major versions and break the app.
+
+In Section 1 I will fix only what is needed to get a passing baseline. The search and UI bugs belong in Section 3.
+
+## Section 1: Page type and lint fixes
+
+I fixed what was needed to get `page.tsx` passing lint and the type check.
+
+- Added a `Destination` type matching the API response. I wrote it by hand because the seed data has no `id`, so the database row type does not fit yet. I will revisit this when the API reads from the database.
+- Replaced `innerHTML` with React state. The type error was only about `null`, but writing user input as HTML was also an XSS risk.
+- Converted the budget to a string before searching it, because numbers have no `includes` method.
+- Used the destination name as the row key. It is unique in the current data, but a database ID would be better.
+
+Lint passes. Two type errors remain in the seed route, caused by the database fallback object. The other search and UI bugs are left for Section 3.
+
+## Section 1: Database setup fails fast
+
+`src/db/index.ts` returned a fake database object when `DATABASE_URL` was missing. It hid a configuration mistake and caused type errors in the seed route. I replaced it with an error that names the missing variable.
+
+The tradeoff is that the app and build now need `DATABASE_URL` to be set, including in CI.
+
+After this and the page fixes, the type check, lint and build all pass.

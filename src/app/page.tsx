@@ -1,10 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
+
+// Shape returned by GET /api/destinations.
+type Destination = {
+  name: string;
+  country: string;
+  region: string;
+  costLevel: string;
+  activities: string[];
+  averageDailyBudget: number;
+  annualVisitors: number;
+};
 
 export default function Home() {
-  const [destinations, setDestinations] = useState([]);
-  const [filteredDestinations, setFilteredDestinations] = useState([]);
+  const [destinations, setDestinations] = useState<Destination[]>([]);
+  const [filteredDestinations, setFilteredDestinations] = useState<
+    Destination[]
+  >([]);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     console.log("fetching destinations...");
@@ -16,10 +30,10 @@ export default function Home() {
     });
   }, []);
 
-  const onChange = (e) => {
+  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     const searchTerm = e.target.value;
 
-    document.getElementById("search-term").innerHTML = searchTerm;
+    setSearchTerm(searchTerm);
 
     console.log("filtering destinations...");
     const filteredDestinations = destinations.filter((destination) => {
@@ -29,7 +43,7 @@ export default function Home() {
         destination.region.includes(searchTerm) ||
         destination.costLevel.includes(searchTerm) ||
         destination.activities.includes(searchTerm) ||
-        destination.averageDailyBudget.includes(searchTerm)
+        String(destination.averageDailyBudget).includes(searchTerm)
       );
     });
 
@@ -49,7 +63,7 @@ export default function Home() {
       <div>
         <p>Search</p>
         <p>
-          Searching for: <span id="search-term"></span>
+          Searching for: <span>{searchTerm}</span>
         </p>
         <input style={{ border: "1px solid black" }} onChange={onChange} />
         <button onClick={onClick}>Reset Search</button>
@@ -69,14 +83,14 @@ export default function Home() {
         <tbody>
           {filteredDestinations.map((destination) => {
             return (
-              <tr>
+              <tr key={destination.name}>
                 <td>{destination.name}</td>
                 <td>{destination.country}</td>
                 <td>{destination.region}</td>
                 <td>{destination.costLevel}</td>
                 <td>
                   {destination.activities.map((a) => (
-                    <div>{a}</div>
+                    <div key={a}>{a}</div>
                   ))}
                 </td>
                 <td>{destination.averageDailyBudget}</td>
