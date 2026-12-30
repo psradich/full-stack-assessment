@@ -54,3 +54,8 @@ I added Vitest and one test for the database configuration check, since that is 
 ## Section 1: CI
 
 I added a GitHub Actions workflow that runs on every push and pull request: format check, lint, tests, build and type check. The build needs `DATABASE_URL`, so CI sets a placeholder; nothing connects to a database. Type checking runs after the build because the build generates types the check includes.
+
+
+## Section 2: Schema and migrations
+
+I made cost level a Postgres enum and added a unique constraint on name and country, so the database rejects bad or duplicate rows. I kept activities as `jsonb` typed as a list of strings. A separate table would be cleaner for filtering and reporting, but is more than this data needs. The migration is committed so everyone builds the same table.

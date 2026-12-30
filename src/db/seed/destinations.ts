@@ -1,3 +1,5 @@
+import type { destinations } from "../schema";
+
 const activities = [
   "Hiking & Trekking",
   "Scuba Diving & Snorkeling",
@@ -33,7 +35,7 @@ const randomActivity = () => {
   return [random1, random2] as const;
 };
 
-const destinationData = [
+const destinationData: (typeof destinations.$inferInsert)[] = [
   {
     name: "Machu Picchu",
     country: "Peru",
