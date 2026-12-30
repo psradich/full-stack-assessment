@@ -5,8 +5,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "PE Candidate Assignment",
-  description: "Show us what you got",
+  title: "Destinations | Project Expedition",
+  description: "Browse travel destinations by region, budget and activity.",
 };
 
 export default function RootLayout({

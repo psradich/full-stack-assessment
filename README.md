@@ -123,3 +123,5 @@ CI runs the format check, lint, tests, build and type check on every push and pu
 | `page`, `pageSize` | Defaults 1 and 12; `pageSize` is at most 50 |
 
 Returns `{ data, pagination: { page, pageSize, total, totalPages } }`. Invalid parameters return 400 with an `error.fields` list.
+
+`GET /api/destinations/filters` returns the available `regions`, `activities` and `costLevels`.

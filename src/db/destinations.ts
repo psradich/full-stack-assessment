@@ -13,7 +13,7 @@ import {
 } from "drizzle-orm";
 import db from ".";
 import type { DestinationQuery } from "../lib/destinationQuery";
-import { destinations } from "./schema";
+import { costLevel, destinations } from "./schema";
 
 // Treat %, _ and \ in user input as ordinary characters in LIKE patterns.
 const escapeLike = (value: string) => value.replace(/[\\%_]/g, "\\$&");
@@ -68,4 +68,25 @@ export async function findDestinations(query: DestinationQuery) {
   ]);
 
   return { rows, total };
+}
+
+export async function findFilterOptions() {
+  const [regions, activities] = await Promise.all([
+    db
+      .selectDistinct({ value: destinations.region })
+      .from(destinations)
+      .orderBy(asc(destinations.region)),
+    db
+      .selectDistinct({
+        value: sql<string>`jsonb_array_elements_text(${destinations.activities})`,
+      })
+      .from(destinations)
+      .orderBy(sql`1`),
+  ]);
+
+  return {
+    regions: regions.map((row) => row.value),
+    activities: activities.map((row) => row.value),
+    costLevels: costLevel.enumValues,
+  };
 }

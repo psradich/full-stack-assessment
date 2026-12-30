@@ -75,3 +75,39 @@ While building the activity filter I found that `jsonb` values were being stored
 The page temporarily requests 50 results because it still searches in the browser.
 
 **Key files:** `src/app/api/destinations/route.ts`, `src/db/destinations.ts`, `src/lib/destinationQuery.ts`, `src/db/client.ts`
+
+
+## Section 3: Structure and search
+
+I split the single page into small components and a data hook. Search and page number live in the URL, so refresh, Back and shared links work. Typing is delayed by 300 ms and replaces the history entry, while page changes add one. The hook cancels the previous request so an old response cannot overwrite a newer one. I used cards because a seven-column table was hard to read on a phone.
+
+**Key files:** `src/components/destinations/`, `src/lib/urlParams.ts`
+
+## Section 3: Filters and sorting
+
+I added filters for region, cost level, activity and budget, plus sorting. Region and activity options come from a small endpoint, so the page has no hand-copied lists. Choosing from a dropdown adds a history entry, while typing replaces it. The budget fields accept whole numbers only, and an impossible range shows a message.
+
+**Key files:** `src/components/destinations/Filters.tsx`, `src/components/destinations/useDebouncedInput.ts`, `src/app/api/destinations/filters/route.ts`
+
+## Section 3: States, formatting and UI tests
+
+A failed load now offers Retry, and an empty result says so. I formatted budgets as US dollars, which is an assumption because the data has no currency. I added component tests for formatting, the empty state and retry, with the network mocked.
+
+## Section 3: UI bugs fixed
+
+- Search is no longer case-sensitive.
+- The old Reset button left the typed text in the box. "Clear all" now clears it.
+- Inputs now have labels, and the table with invalid header markup is gone.
+- Found in testing: an impossible budget range showed "Could not load", and one result read "1 destinations". Both are fixed.
+
+Search now matches name and country only. Region, cost level, activity and budget have their own controls, which are more precise than one text box.
+
+## What I'd do next
+
+- A detail page for each destination, and images.
+- Multi-select filters.
+- Reload the filter options on Retry; today only the results reload.
+- End-to-end browser tests.
+- Cursor pagination if the data grows large or changes often.
+
+**Key files:** `src/components/destinations/DestinationBrowser.test.tsx`, `vitest.config.mts`
