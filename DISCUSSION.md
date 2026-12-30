@@ -30,3 +30,11 @@ Lint passes. Two type errors remain in the seed route, caused by the database fa
 The tradeoff is that the app and build now need `DATABASE_URL` to be set, including in CI.
 
 After this and the page fixes, the type check, lint and build all pass.
+
+## Section 1: Pin Node version
+
+I added `.nvmrc` and an `engines` field so local machines and CI use the same Node version. I chose 24, the version I developed and tested on. It is stricter than Next.js requires.
+
+## Section 1: Lint tooling upgrade
+
+Lint warned that TypeScript 5.9 was newer than its tooling supported. I upgraded `eslint-config-next` to match the installed `next` version instead of pinning an older TypeScript. This removed the warning and fixed the version mismatch. Lint, type check and build pass.
