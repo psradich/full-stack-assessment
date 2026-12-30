@@ -75,3 +75,10 @@ While building the activity filter I found that `jsonb` values were being stored
 The page temporarily requests 50 results because it still searches in the browser.
 
 **Key files:** `src/app/api/destinations/route.ts`, `src/db/destinations.ts`, `src/lib/destinationQuery.ts`, `src/db/client.ts`
+
+
+## Section 3: Structure and search
+
+I split the single page into small components and a data hook. Search and page number live in the URL, so refresh, Back and shared links work. Typing is delayed by 300 ms and replaces the history entry, while page changes add one. The hook cancels the previous request so an old response cannot overwrite a newer one. I used cards because a seven-column table was hard to read on a phone.
+
+**Key files:** `src/components/destinations/`, `src/lib/urlParams.ts`
