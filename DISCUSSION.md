@@ -42,6 +42,3 @@ Lint warned that TypeScript 5.9 was newer than its tooling supported. I upgraded
 ## Section 1: Formatting
 
 I added Prettier with its default settings, so there is nothing to debate about style, and `eslint-config-prettier` so lint and formatting don't conflict. The reformat is in its own commit so it doesn't hide real changes. `.gitattributes` keeps line endings as LF, so the format check behaves the same on Windows and in CI.
-## Section 1: Formatting
-
-I added Prettier with its default settings, so there is nothing to debate about style, and `eslint-config-prettier` so lint and formatting don't conflict. The reformat is in its own commit so it doesn't hide real changes. `.gitattributes` keeps line endings as LF, so the format check behaves the same on Windows and in CI.
