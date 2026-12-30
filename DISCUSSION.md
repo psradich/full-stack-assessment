@@ -46,3 +46,11 @@ I added Prettier with its default settings, so there is nothing to debate about 
 ## Section 1: Local database
 
 I added Docker Compose for Postgres so every developer gets the same database with one command. It uses host port 5440 to avoid clashing with a locally installed Postgres. The credentials are for local development only.
+
+## Section 1: Tests
+
+I added Vitest and one test for the database configuration check, since that is the behavior I changed. It needs no running database, so it is fast and works in CI. API and UI tests will come with those sections.
+
+## Section 1: CI
+
+I added a GitHub Actions workflow that runs on every push and pull request: format check, lint, tests, build and type check. The build needs `DATABASE_URL`, so CI sets a placeholder; nothing connects to a database. Type checking runs after the build because the build generates types the check includes.
