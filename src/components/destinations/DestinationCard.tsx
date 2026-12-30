@@ -1,5 +1,13 @@
 import type { Destination } from "../../lib/types";
 
+// The data has no currency field; budgets are assumed to be US dollars.
+const money = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+const wholeNumber = new Intl.NumberFormat("en-US");
+
 export function DestinationCard({ destination }: { destination: Destination }) {
   return (
     <article className="h-full rounded-lg border border-gray-200 p-4">
@@ -12,9 +20,9 @@ export function DestinationCard({ destination }: { destination: Destination }) {
         <dt className="text-gray-600">Cost level</dt>
         <dd>{destination.costLevel}</dd>
         <dt className="text-gray-600">Daily budget</dt>
-        <dd>{destination.averageDailyBudget}</dd>
+        <dd>{money.format(destination.averageDailyBudget)}</dd>
         <dt className="text-gray-600">Annual visitors</dt>
-        <dd>{destination.annualVisitors}</dd>
+        <dd>{wholeNumber.format(destination.annualVisitors)}</dd>
       </dl>
 
       <ul className="mt-3 flex flex-wrap gap-2">

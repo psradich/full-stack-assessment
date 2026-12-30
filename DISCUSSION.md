@@ -88,3 +88,17 @@ I split the single page into small components and a data hook. Search and page n
 I added filters for region, cost level, activity and budget, plus sorting. Region and activity options come from a small endpoint, so the page has no hand-copied lists. Choosing from a dropdown adds a history entry, while typing replaces it. The budget fields accept whole numbers only, and an impossible range shows a message.
 
 **Key files:** `src/components/destinations/Filters.tsx`, `src/components/destinations/useDebouncedInput.ts`, `src/app/api/destinations/filters/route.ts`
+
+## Section 3: States, formatting and UI tests
+
+A failed load now offers Retry, and an empty result says so. I formatted budgets as US dollars, which is an assumption because the data has no currency. I added component tests for formatting, the empty state and retry, with the network mocked.
+
+## What I'd do next
+
+- A detail page for each destination, and images.
+- Multi-select filters.
+- Reload the filter options on Retry; today only the results reload.
+- End-to-end browser tests.
+- Cursor pagination if the data grows large or changes often.
+
+**Key files:** `src/components/destinations/DestinationBrowser.test.tsx`, `vitest.config.mts`

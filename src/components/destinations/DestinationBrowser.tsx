@@ -15,7 +15,8 @@ export function DestinationBrowser() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const query = searchParams.toString();
-  const { destinations, pagination, loading, error } = useDestinations(query);
+  const { destinations, pagination, loading, error, retry } =
+    useDestinations(query);
 
   const hrefFor = useCallback(
     (changes: Record<string, string>) => {
@@ -62,6 +63,12 @@ export function DestinationBrowser() {
                 ? "No destinations match your filters."
                 : `${pagination?.total} ${pagination?.total === 1 ? "destination" : "destinations"}`}
       </p>
+
+      {error === "failed" && (
+        <button type="button" onClick={retry} className="mb-4 underline">
+          Retry
+        </button>
+      )}
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {destinations.map((destination) => (

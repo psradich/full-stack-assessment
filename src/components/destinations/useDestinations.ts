@@ -16,6 +16,7 @@ export function useDestinations(query: string) {
     loading: true,
     error: null,
   });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     // Cancels the previous request so a slow, stale response cannot win.
@@ -54,7 +55,9 @@ export function useDestinations(query: string) {
     load();
 
     return () => controller.abort();
-  }, [query]);
+  }, [query, attempt]);
 
-  return state;
+  const retry = () => setAttempt((previous) => previous + 1);
+
+  return { ...state, retry };
 }
